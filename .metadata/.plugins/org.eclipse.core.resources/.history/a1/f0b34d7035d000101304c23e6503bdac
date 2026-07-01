@@ -1,0 +1,128 @@
+package empresa;
+
+import java.util.Scanner;
+
+import entities.Cofrinho;
+import entities.Dolar;
+import entities.Euro;
+import entities.Moeda;
+import entities.Real;
+
+public class Principal {
+	public static void main(String[] args) {
+		Scanner sc = new Scanner(System.in);
+		boolean inicior = false;
+		Cofrinho cofrinho = new Cofrinho();
+		Moeda moeda = null;
+
+		while (!inicior) {
+			System.out.println("#### MENU #####");
+			System.out.println("1 - Adicionar Moeda");
+			System.out.println("2 - Remover Moeda");
+			System.out.println("3 - Listar Moedas");
+			System.out.println("4 - Calcular total convertido para Real?: ");
+			System.out.println("5 - Encerrar");
+			System.out.println("# # # # # # # # # #");
+			System.out.println();
+
+			try {
+				System.out.print("Escolha uma opcoes: ");
+				int number = sc.nextInt();
+				System.out.println();
+				switch (number) {
+				case 1:
+					boolean m = false;
+					System.out.println("---- ADICIONAR ----");
+					while (!m) {
+						System.out.println("1 - Real");
+						System.out.println("2 - Euro");
+						System.out.println("3 - Dolar");
+						System.out.println();
+						System.out.print("Qual vai adicionar? ");
+						int AD = sc.nextInt();
+						if (AD == 1) {
+							System.out.println();
+							System.out.print("Digite o valor: ");
+							double valor = sc.nextDouble();
+							moeda = new Real(valor);
+						}
+
+						if (AD == 2) {
+							System.out.println();
+							System.out.print("Digite o valor: ");
+							double valor = sc.nextDouble();
+							moeda = new Euro(valor);
+						}
+
+						if (AD == 3) {
+							System.out.println();
+							System.out.println("Digite o valor: ");
+							double valor = sc.nextDouble();
+							moeda = new Dolar(valor);
+						}
+
+						cofrinho.adicionar(moeda);
+						m = true;
+					}
+
+					break;
+				case 2:
+					boolean rem = false;
+					System.out.println("---- Remove ----");
+					while (!rem) {
+						System.out.println("1 - Real");
+						System.out.println("2 - Euro");
+						System.out.println("3 - Dolar");
+						System.out.println();
+						System.out.print("Qual vai REMOVER? ");
+						int AD = sc.nextInt();
+
+						moeda = null;
+						if (AD == 1) {
+							System.out.println();
+							System.out.print("Digite o valor: ");
+							double valor = sc.nextDouble();
+							moeda = new Real(valor);
+						}
+
+						if (AD == 2) {
+							System.out.println();
+							System.out.print("Digite o valor: ");
+							double valor = sc.nextDouble();
+							moeda = new Euro(valor);
+						}
+
+						if (AD == 3) {
+							System.out.println();
+							System.out.println("Digite o valor: ");
+							double valor = sc.nextDouble();
+							moeda = new Dolar(valor);
+						}
+
+						cofrinho.remover(moeda);
+						cofrinho.listagemMoedas();
+						rem = true;
+					}
+					break;
+				case 3:
+					cofrinho.listagemMoedas();
+					break;
+				case 4:
+					cofrinho.totalConvertido();
+					break;
+				case 5:
+					inicior = true;
+					break;
+				}
+				
+			} catch (Exception e) {
+				System.out.println(e);
+				System.out.print("Tente novamente ?: ");
+				int number = sc.nextInt();
+				
+			};
+		}
+		sc.close();
+	}
+
+}
